@@ -27,7 +27,7 @@ Confirm the CRM is connected (`whoami`); if not, run **connect-integrations**.
 
 ## Inputs
 
-- `provider` and `record_type`: from `whoami` and `list_provider_record_types` (HubSpot uses ids
+- `provider` and `record_type`: from `whoami` and `list_provider_record_types_v2` (HubSpot uses ids
   like `0-3` for deals, Salesforce uses API names like `Opportunity`).
 - `record_ids`: CRM record ids, at most 20 per call. Batch larger sets.
 - `scope` (optional): limit to the rules on `process_board_ids`, a `composite_process_board_id`,
@@ -35,7 +35,7 @@ Confirm the CRM is connected (`whoami`); if not, run **connect-integrations**.
   check every active rule for the record type.
 - `proposed_changes` (optional): JSON object of record id to the values you intend to write, e.g.
   `{"123": {"dealtype": "newbusiness", "closedate": "2026-12-31T00:00:00Z"}}`. Use API field names
-  and enum option values from `provider_record_detail`, ISO dates, `null` to clear, and a list for
+  and enum option values from `provider_record_detail_v2`, ISO dates, `null` to clear, and a list for
   multi-select. Associated records can't be changed this way.
 
 ## Before and after every CRM write

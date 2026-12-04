@@ -21,9 +21,9 @@ prerequisite for those features.
    direct the user to connect it in Supered (Settings → Connections), then re-run `whoami` to
    confirm. Do not attempt to create or modify the connection yourself.
 3. Once connected, confirm what's reachable:
-   - `list_provider_record_types` — the CRM object types available (e.g. HubSpot contacts/deals,
+   - `list_provider_record_types_v2` — the CRM object types available (e.g. HubSpot contacts/deals,
      Salesforce Contact/Opportunity).
-   - `provider_record_detail` — field metadata (and associations) you'll need when writing rule
+   - `provider_record_detail_v2` — field metadata (and associations) you'll need when writing rule
      DSL and configuring board columns.
 
 After the CRM is connected, hand off to **build-rules-and-boards**.
