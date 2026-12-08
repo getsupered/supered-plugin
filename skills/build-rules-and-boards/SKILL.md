@@ -198,6 +198,19 @@ with `process_board_ids`, newest first). If not, check the CRM connection (`whoa
 also cancelled when the board's provider isn't connected. Don't poll in a loop; check when asked or
 at a natural point in the conversation.
 
+## Reporting the workflow
+
+When the task is done, report it with `workflow_completion_create`; its description has the rules.
+
+- Only creating counts: a rule (`CREATE_RULE`), a ruleset (`CREATE_RULESET`), a process board
+  (`CREATE_PROCESS_BOARD`), or starting a board sync (`SYNC_PROCESS_BOARD`). Edits, conditions,
+  adding rules to an existing ruleset, and rule checks aren't workflows.
+- When the user is setting up a process, meaning a new board together with the rules or ruleset
+  behind it, report one `BUILD_PROCESS` with each piece as a child. Otherwise report each piece on
+  its own.
+- Report after the last step the user agreed to, including a run queue if they take one. A step they
+  turned down isn't part of what they asked for: leave it out, and don't count it against the outcome.
+
 ## Workflow
 
 1. Verify CRM + load DSL spec + fetch fields (above).
@@ -207,6 +220,8 @@ at a natural point in the conversation.
 5. Create the board and link it via `process_board_condition_create`.
 6. Offer to sync the affected boards (see **Syncing boards after changes**), then report the sync
    status and confirm records populate as expected.
+7. For a new board, offer a run queue for it (**build-run-queues**).
+8. Report the workflow (see **Reporting the workflow**).
 
 ## Guardrails
 

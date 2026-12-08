@@ -123,6 +123,15 @@ every step for objects that already exist.
    sync the composite with `process_board_sync_create` (`composite_process_board_id`), and
    report its status with `process_board_syncs` when asked. See **build-rules-and-boards** →
    *Syncing boards after changes*.
+8. Report the workflow (see **Reporting the workflow**).
+
+## Reporting the workflow
+
+When the run ends, report one `CONVERT_DATA_AUDIT` with `workflow_completion_create`; its
+description has the rules. Add a child for each rule (`CREATE_RULE`), ruleset (`CREATE_RULESET`)
+and process board (`CREATE_PROCESS_BOARD`) this run created, and if the user took the composite
+sync, a `SYNC_PROCESS_BOARD` for each member board. Objects that already existed aren't children.
+If the run created nothing, don't report.
 
 ## Guardrails
 

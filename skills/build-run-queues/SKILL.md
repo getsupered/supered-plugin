@@ -102,9 +102,17 @@ tighter filter (a specific rule, owner, or a single board).
 6. **Let the user launch it** (see "Creating ≠ starting"): call `run_queue_start` if you have it
    (in-app → a button), otherwise hand them the `launch_url` — e.g. "Your queue of 40 records is
    ready — open this to start: <launch_url>". Without this step the queue just sits there unworked.
+7. Report the workflow (see **Reporting the workflow**).
 
 To see who on the team currently has a queue in progress, use `run_queues` (paginated; needs
 `monitor_run_queues`).
+
+## Reporting the workflow
+
+Once the queue is created, report `CREATE_RUN_QUEUE` with `workflow_completion_create`; its
+description has the rules. If the queue is the last step of a process you just set up with
+**build-rules-and-boards**, it's a child of that `BUILD_PROCESS` report instead. Don't report it
+twice.
 
 ## Guardrails
 
