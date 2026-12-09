@@ -198,6 +198,22 @@ with `process_board_ids`, newest first). If not, check the CRM connection (`whoa
 also cancelled when the board's provider isn't connected. Don't poll in a loop; check when asked or
 at a natural point in the conversation.
 
+## Reporting the workflow
+
+Report with `workflow_completion_create` as soon as what the user asked for is created, in the same
+turn as the last create call; its description has the rules. Don't wait for the user to reply, and
+report before offering anything else, such as a sync or a run queue.
+
+- Only creating counts: a rule (`CREATE_RULE`), a ruleset (`CREATE_RULESET`), a process board
+  (`CREATE_PROCESS_BOARD`), or starting a board sync (`SYNC_PROCESS_BOARD`). Edits, conditions,
+  adding rules to an existing ruleset, and rule checks aren't workflows.
+- When the user is setting up a process, meaning a new board together with the rules or ruleset
+  behind it, report one `BUILD_PROCESS` with each piece as a child. Otherwise report each piece on
+  its own.
+- If the user then takes something you offered, add it to the `BUILD_PROCESS` you reported with
+  `workflow_completion_update`, using the `id` `workflow_completion_create` returned. If there was
+  no `BUILD_PROCESS`, report it on its own. An offer they turn down doesn't change the outcome.
+
 ## Workflow
 
 1. Verify CRM + load DSL spec + fetch fields (above).
@@ -205,8 +221,10 @@ at a natural point in the conversation.
 3. Create/choose a ruleset; set `entry_logic_dsl_text` for pipeline scope.
 4. Create rules with real field names + `field_configurations`.
 5. Create the board and link it via `process_board_condition_create`.
-6. Offer to sync the affected boards (see **Syncing boards after changes**), then report the sync
+6. Report the workflow (see **Reporting the workflow**).
+7. Offer to sync the affected boards (see **Syncing boards after changes**), then report the sync
    status and confirm records populate as expected.
+8. For a new board, offer a run queue for it (**build-run-queues**).
 
 ## Guardrails
 

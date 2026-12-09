@@ -119,10 +119,21 @@ every step for objects that already exist.
 5. Create the composite board if none exists. Otherwise add the new boards to the existing
    composite with `composite_process_board_entry_create`.
 6. Confirm completion with the same totals line, worded as "created and tagged."
-7. Boards linked to rulesets after creation are incomplete until they sync. Offer to
+7. Report the workflow (see **Reporting the workflow**).
+8. Boards linked to rulesets after creation are incomplete until they sync. Offer to
    sync the composite with `process_board_sync_create` (`composite_process_board_id`), and
    report its status with `process_board_syncs` when asked. See **build-rules-and-boards** →
    *Syncing boards after changes*.
+
+## Reporting the workflow
+
+Once the creates are done, report one `CONVERT_DATA_AUDIT` with `workflow_completion_create` in
+the same turn, before offering the sync; its description has the rules. Add a child for each rule
+(`CREATE_RULE`), ruleset (`CREATE_RULESET`) and process board (`CREATE_PROCESS_BOARD`) this run
+created. Objects that already existed aren't children. If the run created nothing, don't report.
+
+If the user takes the composite sync, add a `SYNC_PROCESS_BOARD` for each member board with
+`workflow_completion_update`, using the `id` `workflow_completion_create` returned.
 
 ## Guardrails
 

@@ -69,6 +69,7 @@ Collection with a couple of cards → one page trigger → one ruleset + rule �
 
 Delegate to the relevant build skill. After each object is created, show its title/id and ask
 before moving to the next. Prefer `*_update` tools over recreating objects.
+Each build skill says which workflow to report when its part is done; follow it.
 
 ## Grounding your guidance in live docs
 
