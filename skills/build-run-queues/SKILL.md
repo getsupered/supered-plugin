@@ -109,10 +109,10 @@ To see who on the team currently has a queue in progress, use `run_queues` (pagi
 
 ## Reporting the workflow
 
-Once the queue is created, report `CREATE_RUN_QUEUE` with `workflow_completion_create`; its
-description has the rules. If the queue is the last step of a process you just set up with
-**build-rules-and-boards**, it's a child of that `BUILD_PROCESS` report instead. Don't report it
-twice.
+Once the queue is created, report `CREATE_RUN_QUEUE` with `workflow_completion_create` in the same
+turn; its description has the rules. If the queue is for a process you just set up and reported as
+`BUILD_PROCESS` (**build-rules-and-boards**), add it to that report with
+`workflow_completion_update` instead. Don't report it twice.
 
 ## Guardrails
 
