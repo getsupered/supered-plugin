@@ -1,7 +1,7 @@
 {
   "name": "supered",
-  "version": "0.4.4",
-  "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and the Prompt Library — following Supered best practices.",
+  "version": "1.0.0",
+  "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and AI skills and routines — following Supered best practices.",
   "author": {
     "name": "Supered",
     "url": "https://supered.io"
@@ -19,14 +19,15 @@
     "pipedrive",
     "process-boards",
     "action-plans",
-    "prompt-library"
+    "skills",
+    "routines"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Supered",
     "shortDescription": "Enforce your sales process",
-    "longDescription": "For Supered admins and sales operations teams: connect a Supered workspace, review boards and rules, and create or organize collections, content, guides, action plans, announcements, and prompts. The plugin does not directly change CRM records.",
+    "longDescription": "For Supered admins and sales operations teams: connect a Supered workspace, review boards and rules, and create or organize collections, content, guides, action plans, announcements, skills, and routines. The plugin does not directly change CRM records.",
     "developerName": "Supered",
     "category": "Productivity",
     "websiteURL": "https://www.supered.io",
@@ -76,10 +77,10 @@
               "expected_behavior": "Create the requested collection in the connected test workspace, then report its name and identifier."
             },
             {
-              "description": "Find a reusable prompt in the Prompt Library",
-              "prompt": "Find a discovery summary prompt in our Prompt Library.",
-              "tools_triggered": "prompt_library, prompts",
-              "expected_behavior": "Search the connected team’s Prompt Library and return matching prompts allowed for this assistant, or report that no match was found."
+              "description": "Find a team skill",
+              "prompt": "What skills does our team have for discovery call summaries?",
+              "tools_triggered": "list_skills, get_skill",
+              "expected_behavior": "List the connected team’s published skills that match, with their descriptions, or report that no match was found."
             }
           ],
           "negative": [

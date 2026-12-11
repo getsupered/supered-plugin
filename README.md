@@ -9,7 +9,7 @@ a set of skills for onboarding and building out a Supered workspace.
 - **Connects the Supered MCP** (`https://app.supered.io/mcp`, OAuth2) so Claude can read and
   write your Supered environment. Tools are feature-flagged per team.
 - **Guides environment setup** — collections, content, guides, page triggers, process boards,
-  sync-engine rules/rulesets, action plans, and the Prompt Library — with Supered best practices baked in.
+  sync-engine rules/rulesets, action plans, and AI skills and routines — with Supered best practices baked in.
 
 ## Install
 
@@ -57,8 +57,7 @@ Then install **Supered** from the plugin list and complete the OAuth sign-in (or
 | `supered:build-action-plans` | Phases, sections, tasks, roles, assignments, templates. |
 | `supered:check-crm-changes` | Check CRM records against process rules before and after changing them; fix flagged records. MCP only. |
 | `supered:manage-announcements` | Create, schedule, edit, and stop team announcements (Updates). |
-| `supered:manage-prompt-library` | Write, organize, and restrict reusable AI prompts for the team's Prompt Library. |
-| `supered:use-prompt-library` | Find a library prompt by name and run it in the current conversation. |
+| `supered:skills-and-routines` | Use and publish team skills; run, build, and review routines and their runs. |
 
 Start with: `/supered:setup-supered`
 
@@ -84,8 +83,7 @@ supered-plugin/
 │   ├── build-action-plans/SKILL.md
 │   ├── check-crm-changes/SKILL.md
 │   ├── manage-announcements/SKILL.md
-│   ├── manage-prompt-library/SKILL.md
-│   └── use-prompt-library/SKILL.md
+│   └── skills-and-routines/SKILL.md
 └── README.md
 ```
 
@@ -153,6 +151,6 @@ giving the skills to the in-app assistant:
   <!-- /mcp-only -->
   ```
 
-The app only understands these markers from plugin `v0.4.0` on, and pins to a minor version
-(`~> 0.4.0`). Release MCP-only content as a new minor version, never a patch to an older minor, so
-an app that predates the filter never picks it up.
+The app only understands these markers from plugin `v0.4.0` on, and pins to a major version
+(`~> 1.0`), so it picks up every 1.x release. Release a new major version only for changes the
+app has to opt into, and update the app's pin when you do.
