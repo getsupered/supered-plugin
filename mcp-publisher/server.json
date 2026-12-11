@@ -4,12 +4,21 @@
   "title": "Supered",
   "websiteUrl": "https://www.supered.io",
   "description": "Enforce your sales process in HubSpot and Salesforce",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/getsupered/supered-plugin/master/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/getsupered/supered-plugin",
     "source": "github",
     "id": "1287416052"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
