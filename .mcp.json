@@ -2,7 +2,20 @@
   "mcpServers": {
     "supered": {
       "type": "http",
-      "url": "https://app.supered.io/mcp"
+      "url": "https://app.supered.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.supered.io/oauth/authorize",
+            "tokenUrl": "https://app.supered.io/oauth/token",
+            "registrationUrl": "https://app.supered.io/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
