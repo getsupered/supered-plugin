@@ -9,5 +9,18 @@
   "homepage": "https://supered.io",
   "repository": "https://github.com/getsupered/supered-plugin",
   "license": "MIT",
-  "keywords": ["supered", "onboarding", "mcp", "crm", "hubspot", "salesforce", "pipedrive", "process-boards", "action-plans", "prompt-library"]
+  "keywords": [
+    "supered",
+    "onboarding",
+    "mcp",
+    "crm",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "process-boards",
+    "action-plans",
+    "prompt-library"
+  ],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://www.supered.io/legal/privacy/"
 }

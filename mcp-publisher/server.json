@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.supered/mcp",
+  "title": "Supered",
+  "websiteUrl": "https://www.supered.io",
+  "description": "Enforce your sales process in HubSpot and Salesforce",
+  "repository": {
+    "url": "https://github.com/getsupered/supered-plugin",
+    "source": "github",
+    "id": "1287416052"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.supered.io/mcp"
+    }
+  ]
+}

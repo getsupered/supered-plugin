@@ -45,8 +45,8 @@ process boards; reading record types/fields/counts), verify the needed provider 
 Supered's plugin coordinates onboarding; it does not reimplement other tools. If the user wants
 Claude connected to another service alongside Supered:
 
-- Point them to that tool's own Claude plugin / MCP server and let Claude Code's MCP flow handle
-  auth, rather than trying to proxy it through Supered.
+- Point them to that tool's own plugin / MCP server and let the client's MCP flow (Claude Code,
+  Codex, or ChatGPT) handle auth, rather than trying to proxy it through Supered.
 - Keep Supered's role scoped to Supered objects; reference the external tool by name in guidance
   (e.g. "post this board summary to Slack") once its MCP is connected separately.
 

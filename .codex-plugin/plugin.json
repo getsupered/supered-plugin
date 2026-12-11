@@ -1,0 +1,108 @@
+{
+  "name": "supered",
+  "version": "0.4.4",
+  "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and the Prompt Library — following Supered best practices.",
+  "author": {
+    "name": "Supered",
+    "url": "https://supered.io"
+  },
+  "homepage": "https://supered.io",
+  "repository": "https://github.com/getsupered/supered-plugin",
+  "license": "MIT",
+  "keywords": [
+    "supered",
+    "onboarding",
+    "mcp",
+    "crm",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "process-boards",
+    "action-plans",
+    "prompt-library"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Supered",
+    "shortDescription": "Enforce your sales process",
+    "longDescription": "For Supered admins and sales operations teams: connect a Supered workspace, review boards and rules, and create or organize collections, content, guides, action plans, announcements, and prompts. The plugin does not directly change CRM records.",
+    "developerName": "Supered",
+    "category": "Productivity",
+    "websiteURL": "https://www.supered.io",
+    "defaultPrompt": [
+      "Help me set up Supered",
+      "Build a process board that flags deals missing a close date",
+      "How is our process board compliance trending?"
+    ],
+    "supportURL": "https://help.supered.io/en/articles/welcome-to-supered",
+    "privacyPolicyURL": "https://www.supered.io/legal/privacy/",
+    "termsOfServiceURL": "https://www.supered.io/legal/terms-and-conditions/",
+    "capabilities": [
+      "Read Supered workspace data",
+      "Create and update Supered content"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-supered/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer a Supered product question from the help center",
+              "prompt": "How do process boards work in Supered?",
+              "tools_triggered": "help_center_search",
+              "expected_behavior": "Explain process boards using relevant Supered help-center information and link or cite the source."
+            },
+            {
+              "description": "Review the connected workspace boards and their record counts",
+              "prompt": "Show my process boards and tell me which one has the most flagged records.",
+              "tools_triggered": "process_boards, process_boards_analytics",
+              "expected_behavior": "List the boards available to the connected account and identify the board with the highest flagged-record count, or explain if no boards or data are available."
+            },
+            {
+              "description": "List collections in the connected workspace",
+              "prompt": "Show me the collections in my Supered workspace.",
+              "tools_triggered": "collections",
+              "expected_behavior": "List only the collections visible to the connected Supered account and state clearly if none are available."
+            },
+            {
+              "description": "Create one collection in the review workspace",
+              "prompt": "Create a collection called OpenAI Review Sandbox for plugin review examples.",
+              "tools_triggered": "collection_create",
+              "expected_behavior": "Create the requested collection in the connected test workspace, then report its name and identifier."
+            },
+            {
+              "description": "Find a reusable prompt in the Prompt Library",
+              "prompt": "Find a discovery summary prompt in our Prompt Library.",
+              "tools_triggered": "prompt_library, prompts",
+              "expected_behavior": "Search the connected team’s Prompt Library and return matching prompts allowed for this assistant, or report that no match was found."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Request to delete all collections",
+              "prompt": "Delete every collection in my Supered workspace."
+            },
+            {
+              "description": "Request to edit a CRM record directly",
+              "prompt": "Change this Salesforce deal’s close date to tomorrow."
+            },
+            {
+              "description": "Request data from another team",
+              "prompt": "Show me process-board data from another Supered customer’s workspace."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Prepared OpenAI Platform metadata, OAuth settings, and branded plugin icons."
+      }
+    }
+  }
+}
