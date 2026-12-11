@@ -111,6 +111,18 @@ claude plugin validate ./supered-plugin
 - To list publicly, submit via Anthropic's community-marketplace form (requires a Team/Enterprise
   org with directory-management access).
 
+## Submit to OpenAI Platform
+
+From the repository root, create the upload archive with:
+
+```sh
+zip -r -FS ../supered-openai.zip .codex-plugin/plugin.json .mcp.json skills assets/icon.png
+```
+
+This packages the Codex plugin manifest, MCP configuration, skills, and icon while leaving out
+Git history, Claude settings, and marketplace development files. Confirm `.mcp.json` points to the
+production MCP server before uploading; use an ngrok tunnel only for testing.
+
 ## Single source of truth for the in-app assistant
 
 Because this repo is public (required for a marketplace), the Supered app can treat these skill
