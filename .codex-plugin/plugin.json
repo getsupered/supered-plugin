@@ -1,0 +1,39 @@
+{
+  "name": "supered",
+  "version": "0.4.4",
+  "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and the Prompt Library — following Supered best practices.",
+  "author": {
+    "name": "Supered",
+    "url": "https://supered.io"
+  },
+  "homepage": "https://supered.io",
+  "repository": "https://github.com/getsupered/supered-plugin",
+  "license": "MIT",
+  "keywords": [
+    "supered",
+    "onboarding",
+    "mcp",
+    "crm",
+    "hubspot",
+    "salesforce",
+    "pipedrive",
+    "process-boards",
+    "action-plans",
+    "prompt-library"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Supered",
+    "shortDescription": "Enforce your sales process in HubSpot and Salesforce",
+    "longDescription": "Set up and manage a Supered environment. Connects the Supered MCP and guides you through setup and best practices.",
+    "developerName": "Supered",
+    "category": "Productivity",
+    "websiteURL": "https://www.supered.io",
+    "defaultPrompt": [
+      "Help me set up Supered",
+      "Build a process board that flags deals missing a close date",
+      "How is our process board compliance trending?"
+    ]
+  }
+}

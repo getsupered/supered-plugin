@@ -33,6 +33,17 @@ Manual MCP connection (other clients, or without the plugin):
 claude mcp add --transport http Supered https://app.supered.io/mcp
 ```
 
+### Codex / ChatGPT
+
+The same repo is also a Codex plugin marketplace (`.agents/plugins/marketplace.json`):
+
+```
+codex plugin marketplace add getsupered/supered-plugin
+```
+
+Then install **Supered** from the plugin list and complete the OAuth sign-in (or run
+`codex mcp login supered`). Confirm with the `whoami` tool.
+
 ## Skills
 
 | Skill | Purpose |
@@ -56,9 +67,13 @@ Start with: `/supered:setup-supered`
 ```
 supered-plugin/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest
-│   └── marketplace.json     # marketplace catalog (this repo hosts one plugin)
-├── .mcp.json                # Supered MCP server (http + OAuth)
+│   ├── plugin.json          # Claude plugin manifest
+│   └── marketplace.json     # Claude marketplace catalog (this repo hosts one plugin)
+├── .codex-plugin/
+│   └── plugin.json          # Codex / ChatGPT plugin manifest
+├── .agents/plugins/
+│   └── marketplace.json     # Codex / ChatGPT marketplace catalog
+├── .mcp.json                # Supered MCP server (http + OAuth), shared by both
 ├── skills/
 │   ├── setup-supered/SKILL.md
 │   ├── connect-supered-mcp/SKILL.md
@@ -90,7 +105,7 @@ claude plugin validate ./supered-plugin
 
 ## Distribution & updates
 
-- Bump `version` in `.claude-plugin/plugin.json` on each release so installed users update only
+- Bump `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` on each release so installed users update only
   on real releases (omit it and every commit becomes a new version via the git SHA).
 - Enable auto-update on the marketplace so improvements to the skills propagate to users.
 - To list publicly, submit via Anthropic's community-marketplace form (requires a Team/Enterprise
