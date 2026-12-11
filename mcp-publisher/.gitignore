@@ -1,0 +1,9 @@
+# Registry auth: never commit keys or tokens
+*.pem
+*.key
+.mcpregistry_*
+
+# Publisher CLI binary
+mcp-publisher
+mcp-publisher.exe
+*.tar.gz
