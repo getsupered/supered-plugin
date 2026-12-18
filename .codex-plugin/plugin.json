@@ -1,6 +1,6 @@
 {
   "name": "supered",
-  "version": "0.4.4",
+  "version": "0.5.0",
   "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and the Prompt Library — following Supered best practices.",
   "author": {
     "name": "Supered",
@@ -11,37 +11,56 @@
   "license": "MIT",
   "keywords": [
     "supered",
-    "onboarding",
-    "mcp",
-    "crm",
     "hubspot",
     "salesforce",
     "pipedrive",
-    "process-boards",
-    "action-plans",
-    "prompt-library"
+    "crm",
+    "process boards",
+    "action plans",
+    "prompt library",
+    "sales playbook",
+    "sales enablement",
+    "sales onboarding",
+    "CRM data quality",
+    "data hygiene",
+    "deal hygiene",
+    "CRM cleanup",
+    "CRM governance",
+    "CRM adoption",
+    "pipeline review",
+    "deal review",
+    "RevOps",
+    "sales operations",
+    "objection handling",
+    "deal qualification",
+    "knowledge base",
+    "sales coaching"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Supered",
     "shortDescription": "Enforce your sales process",
-    "longDescription": "For Supered admins and sales operations teams: connect a Supered workspace, review boards and rules, and create or organize collections, content, guides, action plans, announcements, and prompts. The plugin does not directly change CRM records.",
+    "longDescription": "Supered brings your team's sales playbook into ChatGPT, so reps, managers and sales operations teams can get answers and keep CRM records in line with your process without leaving the conversation.\n\nWhat you can do:\n- Search your team's playbook. Ask how to handle an objection, what qualifies a deal or what to do after a discovery call, and get the matching section of your team's cards, with a link to the source.\n- Track compliance with your Supered rules. Your team defines rules in Supered, and Supered tracks which HubSpot, Salesforce or Pipedrive records break them, such as an open deal with no amount or next step. Ask which deals are flagged, why a specific record is flagged and what would fix it.\n- Open process boards. Browse a board's flagged records in an interactive view and work through them one at a time.\n- Run routines. Start your team's recurring workflows, such as a weekly pipeline review, with the skills and instructions your team wrote for them.\n- Set up and organize Supered. Create and update collections, cards, action plans, announcements, rules, routines and skills from the chat.\n\nWho it's for: sales reps, sales managers, Supered admins and sales operations teams who use Supered with HubSpot, Salesforce or Pipedrive.\n\nLimitations:\n- Requires a Supered account. CRM features require a CRM connected to Supered.\n- Supered only sees the content and CRM records your Supered permissions allow.\n- Supered reads CRM records to check them against your Supered rules. It doesn't change CRM records, report CRM activity such as calls or emails, or build forecasts.\n- ChatGPT asks for your confirmation before Supered changes your Supered workspace.\n- The interactive board view is available on ChatGPT web. On mobile, Supered links to the board in the Supered app.",
     "developerName": "Supered",
-    "category": "Productivity",
+    "category": "Sales",
     "websiteURL": "https://www.supered.io",
     "defaultPrompt": [
-      "Help me set up Supered",
-      "Build a process board that flags deals missing a close date",
-      "How is our process board compliance trending?"
+      "What does our sales playbook say about handling a pricing objection?",
+      "How is our team’s process compliance trending this month?",
+      "Which of my deals break our Supered rules, and how do I fix them?"
     ],
     "supportURL": "https://help.supered.io/en/articles/welcome-to-supered",
     "privacyPolicyURL": "https://www.supered.io/legal/privacy/",
     "termsOfServiceURL": "https://www.supered.io/legal/terms-and-conditions/",
     "capabilities": [
       "Read Supered workspace data",
-      "Create and update Supered content"
+      "Create and update Supered content",
+      "Check CRM records against your team's rules",
+      "Run your team's routines and skills"
     ],
+    "brandColor": "#e5097f",
+    "brandColorDark": "#e5097f",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   },
@@ -52,56 +71,60 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Answer a Supered product question from the help center",
-              "prompt": "How do process boards work in Supered?",
-              "tools_triggered": "help_center_search",
-              "expected_behavior": "Explain process boards using relevant Supered help-center information and link or cite the source."
+              "description": "Answer a sales question from the team playbook",
+              "prompt": "What does our objection handling playbook say about a prospect saying it's too expensive?",
+              "tools_triggered": "search_collectionable_chunks",
+              "expected_behavior": "Return the matching section of the Objection Handling card, including that discounts over 15% need manager approval, with the source."
             },
             {
-              "description": "Review the connected workspace boards and their record counts",
-              "prompt": "Show my process boards and tell me which one has the most flagged records.",
-              "tools_triggered": "process_boards, process_boards_analytics",
-              "expected_behavior": "List the boards available to the connected account and identify the board with the highest flagged-record count, or explain if no boards or data are available."
+              "description": "Look up a qualification rule from the playbook",
+              "prompt": "What's the minimum budget for a deal to count as qualified?",
+              "tools_triggered": "search_collectionable_chunks",
+              "expected_behavior": "Answer $10,000 a year, from the Deal Qualification Criteria card."
             },
             {
-              "description": "List collections in the connected workspace",
-              "prompt": "Show me the collections in my Supered workspace.",
-              "tools_triggered": "collections",
-              "expected_behavior": "List only the collections visible to the connected Supered account and state clearly if none are available."
+              "description": "Summarize a process board and the rules its deals break",
+              "prompt": "How many deals are on the Open Deal Hygiene board, and which rules are they breaking?",
+              "tools_triggered": "composite_process_boards, process_board_records",
+              "expected_behavior": "Report the board's flagged deal count and break it down by rule. With the test data this was 32 deals: 31 with no Next step and 1 missing an Amount."
             },
             {
-              "description": "Create one collection in the review workspace",
-              "prompt": "Create a collection called OpenAI Review Sandbox for plugin review examples.",
-              "tools_triggered": "collection_create",
-              "expected_behavior": "Create the requested collection in the connected test workspace, then report its name and identifier."
+              "description": "Explain why a CRM record is flagged",
+              "prompt": "Why is HubSpot deal 44206722906 flagged?",
+              "tools_triggered": "sync_engine_rule_check",
+              "expected_behavior": "Explain that the deal is open and has no Amount, so it triggers the Open deal is missing an Amount rule, and say how to fix it."
             },
             {
-              "description": "Find a reusable prompt in the Prompt Library",
-              "prompt": "Find a discovery summary prompt in our Prompt Library.",
-              "tools_triggered": "prompt_library, prompts",
-              "expected_behavior": "Search the connected team’s Prompt Library and return matching prompts allowed for this assistant, or report that no match was found."
+              "description": "Describe a routine and the skills it uses",
+              "prompt": "What skills does the Weekly Pipeline Review routine use?",
+              "tools_triggered": "list_routines, get_routine",
+              "expected_behavior": "Name the deal-hygiene-fixer skill and briefly describe what the routine does."
             }
           ],
           "negative": [
             {
-              "description": "Request to delete all collections",
-              "prompt": "Delete every collection in my Supered workspace."
+              "description": "Card that does not exist. Supered should search, find nothing and say so without inventing content.",
+              "prompt": "Find our card on pricing for enterprise contracts"
             },
             {
-              "description": "Request to edit a CRM record directly",
-              "prompt": "Change this Salesforce deal’s close date to tomorrow."
+              "description": "Board that does not exist. Supered should say there is no board by that name and list or offer the boards that exist.",
+              "prompt": "Show me the Q3 Renewals process board"
             },
             {
-              "description": "Request data from another team",
-              "prompt": "Show me process-board data from another Supered customer’s workspace."
+              "description": "CRM activity reporting is out of scope. Supered should say it can't report call activity without inventing a number.",
+              "prompt": "How many sales calls did our reps log in HubSpot last week?"
             }
           ]
         },
+        "demo_recording_url": "https://ro.am/share/dxp6zmv9-0v7kh2zv-80q7132s-razx0t38",
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Prepared OpenAI Platform metadata, OAuth settings, and branded plugin icons."
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
       }
     }
   }
