@@ -55,9 +55,11 @@ Do this silently before asking the user anything.
 4. **Boards.** Find each existing ruleset's board with `process_boards`: the board whose
    `process_board_conditions` include that ruleset's id with object type `RULESET`. Boards can't be
    tagged, so never look them up by name alone.
-5. **Composite.** Find the composite with `composite_process_boards`: the one whose `entries`
-   include those boards. If the boards sit in different composites, use the one with the most of
-   them.
+5. **Composite.** Every board belongs to exactly one composite. Find it with
+   `composite_process_boards`: the one whose `entries` include those boards. If the boards sit in
+   different composites, use the one with the most of them; the others stay where they are, since
+   a board can't be moved between composites. If that composite holds a single board and its id is
+   that board's id, it's the board's own composite: still reuse it, and rename it in the workflow.
 
 Anything found here is reused, not recreated. Rules that exist under the same name but aren't
 tagged `Data Audit` don't count as matches; leave them alone.
@@ -88,6 +90,7 @@ tagged `Data Audit` don't count as matches; leave them alone.
    Then one totals line, counted from what was actually listed above, naming only what will be
    created, e.g.:
    `N rules, N rulesets, N boards, and 1 composite board will be created and tagged.`
+   Mention the composite board only when no existing board was found.
    If anything already exists, add one line: `N rules already exist and will be reused.`
    Ask for confirmation once.
 
@@ -114,13 +117,19 @@ every step for objects that already exist.
    `sync_engine_ruleset_tags_update` (`add_tag_names: ["Data Audit"]`).
 3. Add each object type's new rules into its ruleset, new or existing, in batches of 5, waiting
    for each batch to complete before the next.
-4. Create a process board for each object type that has none and link it to its ruleset via a
-   process board condition.
-5. Create the composite board if none exists. Otherwise add the new boards to the existing
-   composite with `composite_process_board_entry_create`.
-6. Confirm completion with the same totals line, worded as "created and tagged."
-7. Report the workflow (see **Reporting the workflow**).
-8. Boards linked to rulesets after creation are incomplete until they sync. Offer to
+4. Create a process board for each object type that has none, inside the audit composite, and
+   link it to its ruleset via a process board condition. A board joins its composite only when it
+   is created, so:
+   - If **Find what already exists** found a composite, pass its id as
+     `composite_process_board_id` on every `process_board_create`. If it's a board's own composite
+     (see there), rename it to `Data Audit: [audit name]` with `composite_process_board_update`.
+   - Otherwise create the first board without `composite_process_board_id`. It gets its own
+     composite, whose id is the board's id. Rename that composite to `Data Audit: [audit name]`
+     with `composite_process_board_update` (`id` = the board's id), then create the remaining
+     boards with `composite_process_board_id` set to that id.
+5. Confirm completion with the same totals line, worded as "created and tagged."
+6. Report the workflow (see **Reporting the workflow**).
+7. Boards linked to rulesets after creation are incomplete until they sync. Offer to
    sync the composite with `process_board_sync_create` (`composite_process_board_id`), and
    report its status with `process_board_syncs` when asked. See **build-rules-and-boards** →
    *Syncing boards after changes*.
@@ -148,6 +157,9 @@ If the user takes the composite sync, add a `SYNC_PROCESS_BOARD` for each member
 - Only one approval gate: the plan + totals in step 4 of "Before creating anything." Proceed
   through all creation without pausing, and without asking again — batching is an internal
   execution detail, not a new approval point.
+- Never call `composite_process_board_create` or `composite_process_board_entry_create`: every
+  board already belongs to a composite, so both are rejected. Never call
+  `composite_process_board_entry_delete` either; it deletes the board.
 - Never create or attach more than 5 rules in a single batch/call, in any step.
 - If any individual creation call fails partway through, don't restart from scratch — report
   what succeeded vs. failed at the end and offer to retry only the failed items. A re-run of this
