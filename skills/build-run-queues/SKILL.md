@@ -61,8 +61,9 @@ The `assembly_type` values are enum constants — pass them **UPPERCASE** (`BOAR
 | `BOARDS` | `process_board_ids` (list of IDs) | Working several boards at once, ad-hoc — **no composite needed**. |
 | `COMPOSITE` | `composite_process_board_id` (one ID) | Working a saved composite board (expands to all its member boards). |
 
-Prefer `BOARDS` for a one-off "these three boards" request; reach for `COMPOSITE` only when a saved
-composite board already exists or the user wants a reusable grouping. Records that appear on more
+Prefer `BOARDS` for a one-off "these three boards" request; reach for `COMPOSITE` when the boards
+already belong to the same composite board. Don't create a composite for a queue: boards can't be
+regrouped after creation. Records that appear on more
 than one of the sourced boards are **deduped** into a single item that remembers every source board.
 
 ## Finding the IDs
