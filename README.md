@@ -74,6 +74,7 @@ supered-plugin/
 ├── .agents/plugins/
 │   └── marketplace.json     # Codex / ChatGPT marketplace catalog
 ├── .mcp.json                # Supered MCP server (http + OAuth), shared by both
+├── .tool-versions           # Elixir version for the Copilot build, same as the supered repo
 ├── copilot-agent/           # Microsoft 365 Copilot agent and its build script
 ├── skills/
 │   ├── setup-supered/SKILL.md
@@ -130,14 +131,19 @@ production MCP server before uploading; use an ngrok tunnel only for testing.
 archive from the repository root:
 
 ```sh
-python3 copilot-agent/build.py ../supered-copilot.zip
+elixir copilot-agent/build.exs ../supered-copilot.zip
 ```
 
 Copilot allows 8 skills per agent, so the script combines related ones from `skills/`. It adds
 `answer-product-questions` to the agent's instructions because those rules always apply. It fails when a skill is
-added or removed until you update `SKILLS` in `build.py`. If the packaged folders change, update `agent_skills` in
-`copilot-agent/declarativeAgent.json` to match, in the same order. Bump `version` in `copilot-agent/manifest.json`
-before each upload.
+added or removed until you update `@skills` in `copilot-agent/package.ex`. Bump `version` in
+`copilot-agent/manifest.json` before each upload.
+
+Run the tests after changing the script:
+
+```sh
+elixir copilot-agent/package_test.exs
+```
 
 ## Single source of truth for the in-app assistant
 

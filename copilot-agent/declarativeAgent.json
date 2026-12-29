@@ -35,31 +35,5 @@
       "id": "supered",
       "file": "ai-plugin.json"
     }
-  ],
-  "agent_skills": [
-    {
-      "folder": "skills/setup-supered"
-    },
-    {
-      "folder": "skills/build-content-and-guides"
-    },
-    {
-      "folder": "skills/build-rules-and-boards"
-    },
-    {
-      "folder": "skills/convert-data-audit-to-composite-board"
-    },
-    {
-      "folder": "skills/build-action-plans"
-    },
-    {
-      "folder": "skills/analyze-boards"
-    },
-    {
-      "folder": "skills/check-crm-changes"
-    },
-    {
-      "folder": "skills/manage-prompt-library"
-    }
   ]
 }
