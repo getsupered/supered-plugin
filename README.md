@@ -74,6 +74,7 @@ supered-plugin/
 ├── .agents/plugins/
 │   └── marketplace.json     # Codex / ChatGPT marketplace catalog
 ├── .mcp.json                # Supered MCP server (http + OAuth), shared by both
+├── copilot-agent/           # Microsoft 365 Copilot agent and its build script
 ├── skills/
 │   ├── setup-supered/SKILL.md
 │   ├── connect-supered-mcp/SKILL.md
@@ -122,6 +123,21 @@ zip -r -FS ../supered-openai.zip .codex-plugin/plugin.json .mcp.json skills asse
 This packages the Codex plugin manifest, MCP configuration, skills, and icon while leaving out
 Git history, Claude settings, and marketplace development files. Confirm `.mcp.json` points to the
 production MCP server before uploading; use an ngrok tunnel only for testing.
+
+## Microsoft 365 Copilot agent
+
+`copilot-agent/` packages the same MCP server and skills as an agent for Copilot Chat. Create the upload
+archive from the repository root:
+
+```sh
+python3 copilot-agent/build.py ../supered-copilot.zip
+```
+
+Copilot allows 8 skills per agent, so the script combines related ones from `skills/`. It adds
+`answer-product-questions` to the agent's instructions because those rules always apply. It fails when a skill is
+added or removed until you update `SKILLS` in `build.py`. If the packaged folders change, update `agent_skills` in
+`copilot-agent/declarativeAgent.json` to match, in the same order. Bump `version` in `copilot-agent/manifest.json`
+before each upload.
 
 ## Single source of truth for the in-app assistant
 

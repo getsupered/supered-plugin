@@ -1,0 +1,23 @@
+{
+  "schema_version": "v2.4",
+  "name_for_human": "Supered",
+  "namespace": "supered",
+  "description_for_human": "Work with your Supered playbook, boards and rules.",
+  "description_for_model": "Reads and changes the user's Supered workspace: collections, cards, guides, page triggers, action plans, announcements, process boards, process rules, run queues, routines, skills, prompts, audits, flagged CRM records, streaks and help articles.",
+  "functions": [],
+  "runtimes": [
+    {
+      "type": "RemoteMCPServer",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "MTA0MTBlOGUtYWViMS00N2RjLWFhZjMtNTUzZTFiYjBkYTc4IyMwNGU2MmNiOC0xZTEwLTRkNWEtOGYxMy0wMTQ3YjI3NTYyMjA="
+      },
+      "spec": {
+        "url": "https://app.supered.io/mcp"
+      },
+      "run_for_functions": [
+        "*"
+      ]
+    }
+  ]
+}
