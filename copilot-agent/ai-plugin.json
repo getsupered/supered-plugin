@@ -1,6 +1,6 @@
 {
   "schema_version": "v2.4",
-  "name_for_human": "Supered",
+  "name_for_human": "Supered Agent",
   "namespace": "supered",
   "description_for_human": "Work with your Supered playbook, boards and rules.",
   "description_for_model": "Reads and changes the user's Supered workspace: collections, cards, guides, page triggers, action plans, announcements, process boards, process rules, run queues, routines, skills, prompts, audits, flagged CRM records, streaks and help articles.",
