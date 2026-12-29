@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "1.1.4",
+  "id": "18e54efe-3560-4a7b-955c-6b2d957a69b9",
+  "developer": {
+    "name": "Supered",
+    "mpnId": "7072920",
+    "websiteUrl": "https://www.supered.io",
+    "privacyUrl": "https://www.supered.io/legal/privacy/",
+    "termsOfUseUrl": "https://www.supered.io/legal/terms/"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Supered Agent",
+    "full": "Supered Agent"
+  },
+  "description": {
+    "short": "Run your sales playbook, process boards and CRM rules from Copilot",
+    "full": "Supered brings your team's sales playbook and process into Copilot.\n\nWhat you can do\n- Search your team's cards and get the matching section with its source.\n- See which HubSpot, Salesforce or Pipedrive records break your Supered rules, why, and what would fix them.\n- See how your boards and streaks are trending.\n- Run your team's routines and prompts.\n- Create and update collections, cards, guides, action plans, announcements, rules, boards, routines and skills.\n- Get help using Supered.\n\nRequirements and limitations\n- Requires a Supered account. CRM features require a CRM connected to Supered.\n- Supered only sees the content and CRM records your Supered permissions allow.\n- Supered checks CRM records against your rules. It doesn't change CRM records or report calls, emails or forecasts.\n\nLinks\n- Sign up: https://app.supered.io/register\n- Help: https://help.supered.io\n- Contact us: help@supered.io"
+  },
+  "accentColor": "#E5097F",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "supered",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "validDomains": []
+}
