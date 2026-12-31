@@ -32,6 +32,11 @@ description: >
 - **Process board** (`process_board_create` / `_update`) — a Kanban view of CRM records matching
   linked rules/rulesets. Provider and record type are fixed at creation.
 - **Composite process board** (`composite_process_board_*`) — groups several boards into one view.
+  Every board belongs to exactly one composite, fixed at creation. To group boards, pass the
+  composite's id as `composite_process_board_id` to `process_board_create`; without it, the board
+  gets its own composite, which reuses the board's id. Rename a composite with
+  `composite_process_board_update`. Boards can't be added to another composite afterwards, and
+  deleting a composite entry deletes its board.
 - **Conditions** (`process_board_condition_create` / `_delete`) — link a board to rules/rulesets/tags.
 - **Board sync** (`process_board_sync_create` / `process_board_syncs`) — re-evaluates a board's
   CRM records against its current rules. See **Syncing boards after changes**.
@@ -179,8 +184,8 @@ With `process_board_ids`, the user needs access to each board. If one is inacces
 and nothing starts; tell the user which board, and offer to sync the rest. If the boards belong to a
 composite the user can access, pass `composite_process_board_id` instead.
 
-A board has at most one active sync. A sync that is still `ENQUEUED` for the same request (same
-composite, or no composite) is returned as-is. Any other active sync is cancelled and restarted, so
+A board has at most one active sync. A sync that is still `ENQUEUED` for the same request (the same
+`composite_process_board_id`, or the same boards without one) is returned as-is. Any other active sync is cancelled and restarted, so
 it picks up the latest rules and the right owner settings. Don't call it again for a board that is
 already syncing unless rules changed since.
 
@@ -220,7 +225,8 @@ report before offering anything else, such as a sync or a run queue.
 2. Audit existing rules/rulesets; propose only the gaps and confirm.
 3. Create/choose a ruleset; set `entry_logic_dsl_text` for pipeline scope.
 4. Create rules with real field names + `field_configurations`.
-5. Create the board and link it via `process_board_condition_create`.
+5. Create the board and link it via `process_board_condition_create`. To put it in an existing
+   composite, pass `composite_process_board_id` on `process_board_create`; it can't be moved later.
 6. Report the workflow (see **Reporting the workflow**).
 7. Offer to sync the affected boards (see **Syncing boards after changes**), then report the sync
    status and confirm records populate as expected.
@@ -230,6 +236,9 @@ report before offering anything else, such as a sync or a run queue.
 
 - Never create unscoped deal/ticket rules without confirming the pipeline.
 - Confirm each rule's intent before creating; propose the outline first for anything non-trivial.
+- Never call `composite_process_board_create` or `composite_process_board_entry_create` for
+  boards: every board is already in a composite, so both are rejected. Never delete a composite
+  entry to move a board; that deletes the board.
 - Prefer `*_update` and enable/disable (`disabled_at`) over deleting and recreating.
 - **Leave `resolution_prompt` auto-generated** for `record_*` / `custom` rules. Omit it on
   create/update — Supered writes it from the rule logic. Only pass a value when the user

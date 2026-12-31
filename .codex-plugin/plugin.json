@@ -1,6 +1,6 @@
 {
   "name": "supered",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Set up and manage a Supered environment. Connects the Supered MCP, then guides creating collections, content, guides, page triggers, process boards, sync-engine rules/rulesets, action plans, and the Prompt Library — following Supered best practices.",
   "author": {
     "name": "Supered",
